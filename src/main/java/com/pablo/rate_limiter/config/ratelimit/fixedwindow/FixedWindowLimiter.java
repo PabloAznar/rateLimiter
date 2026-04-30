@@ -10,19 +10,19 @@ import java.util.Objects;
 @Component
 public class FixedWindowLimiter implements RateAlgorithmStrategy {
 
-    private final RedisTemplate<String, Object> redisTemplate;
+    private final RedisTemplate<String, LimitHolder> limitHolderRedisTemplate;
 
-    public FixedWindowLimiter(RedisTemplate<String, Object> redisTemplate) {
-        this.redisTemplate = redisTemplate;
+    public FixedWindowLimiter(RedisTemplate<String, LimitHolder> limitHolderRedisTemplate) {
+        this.limitHolderRedisTemplate = limitHolderRedisTemplate;
     }
 
     @Override
     public void performRateLimit(String ip, int tokens, int windowSpan) {
-        LimitHolder limitHolder = (LimitHolder) redisTemplate.opsForValue().get(ip);
+        LimitHolder limitHolder = limitHolderRedisTemplate.opsForValue().get(ip);
         if (Objects.isNull(limitHolder) || limitHolder.isExpired()) {
             limitHolder = new LimitHolder(LocalDateTime.now().plusMinutes(windowSpan), tokens);
         }
         limitHolder.decreaseCounter();
-        redisTemplate.opsForValue().set(ip, limitHolder);
+        limitHolderRedisTemplate.opsForValue().set(ip, limitHolder);
     }
 }

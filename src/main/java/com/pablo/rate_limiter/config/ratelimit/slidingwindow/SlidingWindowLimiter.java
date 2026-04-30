@@ -7,19 +7,19 @@ import org.springframework.stereotype.Component;
 @Component
 public class SlidingWindowLimiter implements RateAlgorithmStrategy {
 
-    private final RedisTemplate<String, Object> redisTemplate;
+    private final RedisTemplate<String, Window> windowRedisTemplate;
 
-    public SlidingWindowLimiter(RedisTemplate<String, Object> redisTemplate) {
-        this.redisTemplate = redisTemplate;
+    public SlidingWindowLimiter(RedisTemplate<String, Window> windowRedisTemplate) {
+        this.windowRedisTemplate = windowRedisTemplate;
     }
 
     @Override
     public void performRateLimit(String ip, int tokens, int windowSpan) {
-        Window window = (Window) redisTemplate.opsForValue().get(ip);
+        Window window = windowRedisTemplate.opsForValue().get(ip);
         if (window == null) {
             window = new Window();
         }
         window.addTimeStamp(tokens, windowSpan);
-        redisTemplate.opsForValue().set(ip, window);
+        windowRedisTemplate.opsForValue().set(ip, window);
     }
 }

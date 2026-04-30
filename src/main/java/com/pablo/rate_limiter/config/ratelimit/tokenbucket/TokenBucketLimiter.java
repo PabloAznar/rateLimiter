@@ -22,10 +22,10 @@ public class TokenBucketLimiter implements RateAlgorithmStrategy {
     @Value("${bucket.token.spawn.rate}")
     private int spawnRate;
 
-    private final RedisTemplate<String, Object> redisTemplate;
+    private final RedisTemplate<String, Integer> integerRedisTemplate;
 
-    public TokenBucketLimiter(RedisTemplate<String, Object> redisTemplate) {
-        this.redisTemplate = redisTemplate;
+    public TokenBucketLimiter(RedisTemplate<String, Integer> integerRedisTemplate) {
+        this.integerRedisTemplate = integerRedisTemplate;
     }
 
     @PostConstruct
@@ -36,25 +36,25 @@ public class TokenBucketLimiter implements RateAlgorithmStrategy {
 
     @Override
     public void performRateLimit(String ip, int tokens, int windowSpan) {
-        Integer currentTokens = (Integer) redisTemplate.opsForValue().get(ip);
+        Integer currentTokens = integerRedisTemplate.opsForValue().get(ip);
         if (Objects.isNull(currentTokens)) {
             currentTokens = tokens;
         }
         if (currentTokens <= 0) {
             throw new RateLimitException("Tokens limit reached");
         }
-        redisTemplate.opsForValue().set(ip, currentTokens - 1);
+        integerRedisTemplate.opsForValue().set(ip, currentTokens - 1);
     }
 
     private void increaseTokens() {
-        Set<String> keys = redisTemplate.keys("*");
+        Set<String> keys = integerRedisTemplate.keys("*");
         if (keys == null || keys.isEmpty()) {
             return;
         }
         keys.forEach(key -> {
-            Integer tokenValue = (Integer) redisTemplate.opsForValue().get(key);
+            Integer tokenValue = (Integer) integerRedisTemplate.opsForValue().get(key);
             if (tokenValue != null && tokenValue < maxSize) {
-                redisTemplate.opsForValue().set(key, tokenValue + 1);
+                integerRedisTemplate.opsForValue().set(key, tokenValue + 1);
             }
         });
     }

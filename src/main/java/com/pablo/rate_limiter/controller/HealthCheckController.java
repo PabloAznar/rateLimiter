@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1")
 public class HealthCheckController {
 
-    @RateLimiter(limit = 5, windowSpanMinutes = 1, algorithm = RateLimiterAlgorithm.FIXED_WINDOW)
+    @RateLimiter(limit = 5, windowSpanMinutes = 1, algorithm = RateLimiterAlgorithm.SLIDE_WINDOW)
     @GetMapping("/health")
     public String healthCheck() {
         return "Ok";

@@ -2,9 +2,10 @@ package com.pablo.rate_limiter.config.ratelimit.fixedwindow;
 
 import com.pablo.rate_limiter.config.ratelimit.RateLimitException;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public class LimitHolder {
+public class LimitHolder implements Serializable {
 
     private final LocalDateTime endDate;
     private int counter;
