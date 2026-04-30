@@ -1,3 +1,13 @@
 spring:
   application:
     name: rate-limiter
+
+bucket:
+  token:
+    max:
+      size: 100
+    spawn:
+      rate: 2
+window:
+  request:
+    limit: 10
