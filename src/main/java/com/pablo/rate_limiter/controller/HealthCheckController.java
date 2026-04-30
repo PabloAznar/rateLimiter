@@ -1,7 +1,7 @@
 package com.pablo.rate_limiter.controller;
 
-import com.pablo.rate_limiter.config.RateLimiter;
-import com.pablo.rate_limiter.config.RateLimiterAlgorithm;
+import com.pablo.rate_limiter.config.ratelimit.RateLimiter;
+import com.pablo.rate_limiter.config.ratelimit.RateLimiterAlgorithm;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;

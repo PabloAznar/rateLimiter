@@ -1,4 +1,4 @@
-package com.pablo.rate_limiter.config;
+package com.pablo.rate_limiter.config.ratelimit;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

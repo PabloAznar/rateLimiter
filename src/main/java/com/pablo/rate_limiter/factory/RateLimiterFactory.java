@@ -1,10 +1,10 @@
 package com.pablo.rate_limiter.factory;
 
-import com.pablo.rate_limiter.config.FixedWindowLimiter;
-import com.pablo.rate_limiter.config.RateAlgorithmStrategy;
-import com.pablo.rate_limiter.config.RateLimiterAlgorithm;
-import com.pablo.rate_limiter.config.SlidingWindowLimiter;
-import com.pablo.rate_limiter.config.TokenBucketLimiter;
+import com.pablo.rate_limiter.config.ratelimit.fixedwindow.FixedWindowLimiter;
+import com.pablo.rate_limiter.config.ratelimit.RateAlgorithmStrategy;
+import com.pablo.rate_limiter.config.ratelimit.RateLimiterAlgorithm;
+import com.pablo.rate_limiter.config.ratelimit.slidingwindow.SlidingWindowLimiter;
+import com.pablo.rate_limiter.config.ratelimit.tokenbucket.TokenBucketLimiter;
 import org.springframework.stereotype.Component;
 
 @Component

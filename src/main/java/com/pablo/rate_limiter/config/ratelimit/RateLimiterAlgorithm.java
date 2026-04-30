@@ -1,4 +1,4 @@
-package com.pablo.rate_limiter.config;
+package com.pablo.rate_limiter.config.ratelimit;
 
 public enum RateLimiterAlgorithm {
     BUCKET,
